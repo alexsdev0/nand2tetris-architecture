@@ -1,47 +1,29 @@
-# nand2tetris - progetti 01-06
+# nand2tetris-architecture
 
-Raccolta dei progetti nand2tetris, organizzata per argomento. Questo lavoro è stato svolto nell’ambito di un progetto universitario. I sorgenti personali sono affiancati dai file di test necessari quando disponibili.
+HDL hardware, Hack assembly, and a C++17 assembler.
 
-## Progetti
+University project based on nand2tetris and *The Elements of Computing Systems*.
 
-| Progetto | Argomento | Contenuto |
-| --- | --- | --- |
-| 01 | Logica booleana | Implementazioni HDL di porte logiche, mux e demux. |
-| 02 | Aritmetica booleana | HalfAdder, FullAdder, Add16, Inc16 e ALU. |
-| 03 | Logica sequenziale | Bit, registri, RAM e program counter. Le parti A e B sono raccolte nella stessa cartella. |
-| 04 | Linguaggio macchina | `Mult.asm`, `Fill.asm` e relativi file di test. |
-| 05 | Architettura del computer | Implementazioni HDL di CPU, Memory e Computer con test del progetto. |
-| 06 | Assembler | Assembler Hack in C++17 con risoluzione di etichette e variabili. |
+## Projects
 
-## Struttura
+| Project | Topics |
+| --- | --- |
+| 01 | Boolean logic: gates, multiplexers, demultiplexers |
+| 02 | Boolean arithmetic: adders, incrementer, ALU |
+| 03 | Sequential logic: registers, RAM, program counter |
+| 04 | Hack machine language: `Mult.asm`, `Fill.asm` |
+| 05 | Computer architecture: CPU, memory, computer |
+| 06 | Hack assembler in C++17 |
 
-```text
-projects/
-  01-boolean-logic/
-  02-boolean-arithmetic/
-  03-sequential-logic/
-  04-machine-language/
-  05-computer-architecture/
-  06-assembler/
-```
+## Build and run the assembler
 
-## Strumenti
-
-- Progetti HDL: **Hardware Simulator** incluso negli strumenti nand2tetris. Aprire il progetto e lanciare i test `.tst` disponibili.
-- Progetti 04-05: **CPU Emulator** e **Hardware Simulator** inclusi negli strumenti nand2tetris.
-- Progetto 06: compilatore C++17 (per esempio `g++`).
-
-## Compilare e usare l'assembler (P06)
-
-Da `projects/06-assembler/`:
+Requires a C++17 compiler.
 
 ```sh
-g++ -std=c++17 -O2 -Wall -Wextra assembler.cpp -o assembler
-./assembler ../04-machine-language/Mult.asm
+g++ -std=c++17 -O2 -Wall -Wextra projects/06-assembler/assembler.cpp -o assembler
+./assembler projects/04-machine-language/Mult.asm
 ```
 
-L'assembler scrive `Mult.hack` accanto al file `.asm` di input.
+The assembler writes `Mult.hack` next to the input file.
 
-## Note sui file
-
-I file `.out`, le cartelle degli editor e i binari di compilazione non sono inclusi. I file `.cmp`, `.tst` e `.hack` in P05 sono mantenuti come fixture di test distribuite con i materiali del corso. 
+HDL projects can be opened and tested with the nand2tetris Hardware Simulator. Project 04 programs can be run with the CPU Emulator.
