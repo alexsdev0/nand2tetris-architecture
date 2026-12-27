@@ -1,0 +1,90 @@
+// Heap allocator for the Hack RAM region [2048, 16384).
+class Memory {
+    static Array RAM;
+    static int freeHead;
+
+    function void init() {
+        let RAM = 0;
+        let freeHead = 2048;
+        let RAM[freeHead] = 14334;
+        let RAM[freeHead + 1] = 0;
+        return;
+    }
+
+    function int peek(int address) {
+        return RAM[address];
+    }
+
+    function void poke(int address, int value) {
+        let RAM[address] = value;
+        return;
+    }
+
+    function Array alloc(int size) {
+        var int prev, current, available, block, next;
+        if (size < 1) {
+            do Sys.error(5);
+            return 0;
+        }
+        let prev = 0;
+        let current = freeHead;
+        while (current > 0) {
+            let available = RAM[current];
+            if (~(available < size)) {
+                if (~(available < size + 2)) {
+                    let available = available - size - 2;
+                    let RAM[current] = available;
+                    let block = current + available + 2;
+                    let RAM[block] = size;
+                    let RAM[block + 1] = 0;
+                    return block + 2;
+                } else {
+                    let next = RAM[current + 1];
+                    if (prev = 0) {
+                        let freeHead = next;
+                    } else {
+                        let RAM[prev + 1] = next;
+                    }
+                    return current + 2;
+                }
+            }
+            let prev = current;
+            let current = RAM[current + 1];
+        }
+        do Sys.error(6);
+        return 0;
+    }
+
+    function void deAlloc(Array object) {
+        var int block, size, prev, current, next;
+        let block = object - 2;
+        let size = RAM[block];
+        let prev = 0;
+        let current = freeHead;
+        while ((current > 0) & (current < block)) {
+            let prev = current;
+            let current = RAM[current + 1];
+        }
+        let RAM[block + 1] = current;
+        if (prev = 0) {
+            let freeHead = block;
+        } else {
+            let RAM[prev + 1] = block;
+        }
+
+        if (current > 0) {
+            if (block + size + 2 = current) {
+                let size = size + 2 + RAM[current];
+                let RAM[block] = size;
+                let RAM[block + 1] = RAM[current + 1];
+            }
+        }
+        if (prev > 0) {
+            if (prev + RAM[prev] + 2 = block) {
+                let RAM[prev] = RAM[prev] + 2 + RAM[block];
+                let RAM[prev + 1] = RAM[block + 1];
+            }
+        }
+        return;
+    }
+}

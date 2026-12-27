@@ -1,33 +1,28 @@
 # nand2tetris-architecture
 
-Projects 01–06 of the 12-project nand2tetris course. Completed as a university project.
+HDL hardware, Hack assembly, a VM translator, a Jack compiler, and a Jack OS. Completed as a university project.
 
 ## Projects
 
 | Project | Topics |
 | --- | --- |
-| 01 | Boolean logic: gates, multiplexers, demultiplexers |
-| 02 | Boolean arithmetic: adders, incrementer, ALU |
-| 03 | Sequential logic: registers, RAM, program counter |
-| 04 | Hack machine language: `Mult.asm`, `Fill.asm` |
-| 05 | Computer architecture: CPU, memory, computer |
-| 06 | Hack assembler in C++17 |
+| 01 | Boolean logic |
+| 02 | Boolean arithmetic and ALU |
+| 03 | Sequential logic and memory |
+| 04 | Hack machine language |
+| 05 | CPU and computer architecture |
+| 06 | Hack assembler (C++17) |
+| 07-08 | VM-to-Hack translator (C++17) |
+| 09 | Interactive Jack application |
+| 10-11 | Jack syntax analyzer and compiler (C++17) |
+| 12 | Jack operating system |
 
-## Technologies
-
-- nand2tetris HDL and Hack assembly
-- C++17
-- Hardware Simulator and CPU Emulator
-
-## Build and run
+## Build
 
 ```bash
 g++ -std=c++17 -O2 -Wall -Wextra projects/06-assembler/assembler.cpp -o assembler
-./assembler projects/04-machine-language/Mult.asm
+g++ -std=c++17 -O2 -Wall -Wextra projects/07-08-vm-translator/VMTranslator.cpp -o VMTranslator
+g++ -std=c++17 -O2 -Wall -Wextra projects/10-11-jack-compiler/JackCompiler.cpp -o JackCompiler
 ```
 
-The assembler writes the `.hack` output next to the input file.
-
-## HDL simulation
-
-Open the `.hdl` files in the nand2tetris Hardware Simulator. Run the provided `.tst` scripts; expected results are in `.cmp` files.
+See each project README for usage and tests. HDL and VM programs use the nand2tetris simulators.

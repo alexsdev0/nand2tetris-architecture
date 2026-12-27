@@ -1,0 +1,40 @@
+class Main {
+    function void main() {
+        var int x, y, oldX, oldY, key;
+        var boolean running;
+
+        let x = 248;
+        let y = 120;
+        let running = true;
+        do Screen.init();
+        do Screen.clearScreen();
+        do Screen.setColor(true);
+        do Screen.drawRectangle(x, y, x + 15, y + 15);
+
+        while (running) {
+            let key = Keyboard.keyPressed();
+            let oldX = x;
+            let oldY = y;
+
+            if (key = 130) { let x = x - 4; }
+            if (key = 131) { let y = y - 4; }
+            if (key = 132) { let x = x + 4; }
+            if (key = 133) { let y = y + 4; }
+            if (key = 81) { let running = false; }
+
+            if (x < 0) { let x = 0; }
+            if (x > 496) { let x = 496; }
+            if (y < 0) { let y = 0; }
+            if (y > 240) { let y = 240; }
+
+            do Screen.setColor(false);
+            do Screen.drawRectangle(oldX, oldY, oldX + 15, oldY + 15);
+            do Screen.setColor(true);
+            do Screen.drawRectangle(x, y, x + 15, y + 15);
+            do Sys.wait(50);
+        }
+
+        do Screen.clearScreen();
+        return;
+    }
+}

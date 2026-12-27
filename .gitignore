@@ -10,3 +10,10 @@
 .idea/
 .DS_Store
 Thumbs.db
+
+# Generated nand2tetris outputs
+/projects/07-08-vm-translator/testdata/**/*.asm
+/projects/09-jack-app/*.vm
+/projects/10-11-jack-compiler/testdata/**/*.vm
+/projects/10-11-jack-compiler/testdata/**/*.xml
+/projects/12-jack-os/*.vm
