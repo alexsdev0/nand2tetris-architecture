@@ -1,6 +1,6 @@
 # nand2tetris-architecture
 
-HDL hardware, Hack assembly, and a C++17 assembler based on nand2tetris. Completed as a university project.
+Projects 01–06 of the 12-project nand2tetris course. Completed as a university project.
 
 ## Projects
 
